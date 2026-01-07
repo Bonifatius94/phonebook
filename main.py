@@ -40,6 +40,16 @@ class Settings:
     fritz_login: FritzBoxLogin
 
 def load_config() -> Settings:
+    if os.path.exists(".env"):
+        with open(".env", "r") as f:
+            env_file = f.read()
+        lines = env_file.splitlines()
+        for line in lines:
+            parts = line.split("=")
+            key = parts[0]
+            value = "=".join(parts[1:])
+            os.environ[key] = value
+
     return Settings(
         ApiLogin(
             os.getenv("API_USERNAME", "admin"),
