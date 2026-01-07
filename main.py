@@ -100,8 +100,8 @@ def authenticate(credentials: HTTPBasicCredentials = Depends(security)):
     else:
         return credentials.username
 
-@app.get("/phonebook")
-async def api_download_phonebook(username: str = Depends(authenticate)):
+@app.get("/phonebook/{file_name}")
+async def api_download_phonebook(file_name: str, username: str = Depends(authenticate)):
     logging.info("user %s requested phonebook", username)
     config = load_config()
     raw_data = download_fritzbox_phonebook(config.fritz_login)
