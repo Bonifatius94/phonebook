@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+  <list>
+    <Title>FritzBox Contacts</Title>
+    <MenuItem>
+      <Prompt>Super Luigi</Prompt>
+      <URI>dial:+49152431423</URI>
+    </MenuItem>
+	<MenuItem>
+      <Prompt>Super Luigi</Prompt>
+      <URI>dial:+491529887423</URI>
+    </MenuItem>
+	<MenuItem>
+      <Prompt>Super Mario</Prompt>
+      <URI>dial:+49156871423</URI>
+    </MenuItem>
+	<MenuItem>
+      <Prompt>Super Mario</Prompt>
+      <URI>dial:+49465747423</URI>
+    </MenuItem>
+	<MenuItem>
+      <Prompt>Super Mario</Prompt>
+      <URI>dial:+4978257423</URI>
+    </MenuItem>
+	<MenuItem>
+      <Prompt>Princess</Prompt>
+      <URI>dial:+49156871425</URI>
+    </MenuItem>
+  </list>

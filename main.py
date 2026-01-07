@@ -41,7 +41,7 @@ class Settings:
 
 def load_config() -> Settings:
     if os.path.exists(".env"):
-        with open(".env", "r") as f:
+        with open(".env", "r", encoding="utf-8") as f:
             env_file = f.read()
         lines = env_file.splitlines()
         for line in lines:
@@ -90,6 +90,19 @@ def transform_to_grandstream_xml(contacts: FritzBoxPhonebook) -> bytes:
             ET.SubElement(phone, "accountindex").text = "1"
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
+def transform_to_openscape_xml(contacts: FritzBoxPhonebook) -> bytes:
+    root = ET.Element("list")
+    title = ET.SubElement(root, "Title")
+    title.text = "FritzBox Contacts"
+    for name, numbers in contacts:
+        for number in numbers:
+            menu_item = ET.SubElement(root, "MenuItem")
+            prompt = ET.SubElement(menu_item, "Prompt")
+            prompt.text = name
+            uri = ET.SubElement(menu_item, "URI")
+            uri.text = f"dial:{number}"
+    return ET.tostring(root, encoding="utf-8", method="xml", xml_declaration=True)
+
 def authenticate(credentials: HTTPBasicCredentials = Depends(security)):
     login = load_config().api_login
     correct_username = secrets.compare_digest(
@@ -110,13 +123,25 @@ def authenticate(credentials: HTTPBasicCredentials = Depends(security)):
     else:
         return credentials.username
 
-@app.get("/phonebook/{file_name}")
-async def api_download_phonebook(file_name: str, username: str = Depends(authenticate)):
-    logging.info("user %s requested phonebook", username)
+@app.get("/phonebook/grandstream/{file_name}")
+async def get_phonebook_grandstream(file_name: str, username: str = Depends(authenticate)):
+    logging.info("user %s requested grandstream phonebook named %s", username, file_name)
     config = load_config()
     raw_data = download_fritzbox_phonebook(config.fritz_login)
     xml_content = transform_to_grandstream_xml(raw_data)
     return Response(content=xml_content, media_type="application/xml")
+
+@app.get("/phonebook/openscape", response_class=Response)
+async def get_phonebook_openscape():
+    logging.info("user requested openscape phonebook")
+    config = load_config()
+    raw_data = download_fritzbox_phonebook(config.fritz_login)
+    xml_bytes = transform_to_openscape_xml(raw_data)
+    return Response(
+        content=xml_bytes,
+        media_type="text/xml",
+        headers={"Content-Type": "text/xml; charset=utf-8"}
+    )
 
 if __name__ == "__main__":
     hosting = load_config().api_hosting
