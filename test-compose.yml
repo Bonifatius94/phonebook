@@ -1,0 +1,10 @@
+services:
+  phonebook:
+    build:
+      context: .
+    ports:
+      - 8000:80
+    env_file: ".env"
+    environment:
+      - API_ALLOWED_HOSTS=0.0.0.0
+      - API_HTTP_PORT=80

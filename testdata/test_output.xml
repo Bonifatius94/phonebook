@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AddressBook>
+	<Contact>
+		<LastName>Super</LastName>
+		<FirstName>Luigi</FirstName>
+		<Phone>
+			<phonenumber>+49152431423</phonenumber>
+			<accountindex>1</accountindex>
+		</Phone>
+		<Phone>
+			<phonenumber>+491529887423</phonenumber>
+			<accountindex>1</accountindex>
+		</Phone>
+	</Contact>
+	<Contact>
+		<LastName>Super</LastName>
+		<FirstName>Mario</FirstName>
+		<Phone>
+			<phonenumber>+49156871423</phonenumber>
+			<accountindex>1</accountindex>
+		</Phone>
+		<Phone>
+			<phonenumber>+49465747423</phonenumber>
+			<accountindex>1</accountindex>
+		</Phone>
+		<Phone>
+			<phonenumber>+4978257423</phonenumber>
+			<accountindex>1</accountindex>
+		</Phone>
+	</Contact>
+	<Contact>
+		<LastName>Princess</LastName>
+		<FirstName/>
+		<Phone>
+			<phonenumber>+49156871425</phonenumber>
+			<accountindex>1</accountindex>
+		</Phone>
+	</Contact>
+	<Contact>
+		<LastName>Bowser</LastName>
+		<FirstName/>
+	</Contact>
+</AddressBook>
