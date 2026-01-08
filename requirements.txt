@@ -3,7 +3,6 @@ uvicorn==0.40.0
 fritzconnection==1.15.0
 pytest==9.0.2
 pylint==4.0.4
-ldapserver==0.1.2
 ldap3==2.9.1
 pyasn1-ldap==0.1.0
 pyasn1==0.5.1

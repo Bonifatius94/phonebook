@@ -1,0 +1,20 @@
+services:
+  phonebook-http:
+    build:
+      context: ./http_api
+    ports:
+      - 8000:80
+    env_file: "./http_api/.env"
+    environment:
+      - API_ALLOWED_HOSTS=0.0.0.0
+      - API_HTTP_PORT=80
+
+  phonebook-ldap:
+    build:
+      context: ./ldap
+    ports:
+      - 389:389
+    env_file: "./ldap/.env"
+    environment:
+      - API_ALLOWED_HOSTS=0.0.0.0
+      - API_HTTP_PORT=389

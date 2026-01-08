@@ -1,0 +1,5 @@
+fastapi[standard]==0.128.0
+uvicorn==0.40.0
+fritzconnection==1.15.0
+pytest==9.0.2
+pylint==4.0.4

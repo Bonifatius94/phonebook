@@ -1,0 +1,10 @@
+services:
+  ldap-phonebook:
+    build:
+      context: .
+    ports:
+      - 389:389
+    env_file: ".env"
+    environment:
+      - API_ALLOWED_HOSTS=0.0.0.0
+      - API_HTTP_PORT=389

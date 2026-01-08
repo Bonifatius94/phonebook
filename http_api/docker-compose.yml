@@ -1,5 +1,5 @@
 services:
-  phonebook:
+  http-phonebook:
     build:
       context: .
     ports:
